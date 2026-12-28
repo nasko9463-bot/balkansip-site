@@ -104,6 +104,9 @@ export default function Home() {
           <Link href="/news" onClick={() => setIsNavOpen(false)}>
             Новини
           </Link>
+          <Link href="/v-kakvo-vyarvame" onClick={() => setIsNavOpen(false)}>
+            В какво вярваме
+          </Link>
           <a href="#partners" onClick={() => setIsNavOpen(false)}>
             Партньори
           </a>

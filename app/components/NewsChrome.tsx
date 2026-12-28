@@ -37,6 +37,13 @@ export function NewsHeader({ current = "news" }: { current?: "news" | "beliefs" 
         >
           Новини
         </Link>
+        <Link
+          href="/v-kakvo-vyarvame"
+          onClick={close}
+          aria-current={current === "beliefs" ? "page" : undefined}
+        >
+          В какво вярваме
+        </Link>
         <Link href="/#contact" className="nav-contact" onClick={close}>
           Свържи се с нас
         </Link>
