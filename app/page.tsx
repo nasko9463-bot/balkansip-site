@@ -159,7 +159,7 @@ export default function Home() {
         <div className="hero-glow hero-glow-right" />
 
         <div className="hero-intro">
-          <span>THE PEOPLE BEHIND THE SIP</span>
+          <span>ХОРАТА ЗАД БАРА</span>
 
           <h1>
             Запознай се с хората
@@ -168,8 +168,8 @@ export default function Home() {
           </h1>
 
           <p>
-            Двама души, една идея и една каравана, превърната в място за
-            коктейли, истории и хубави моменти.
+            Двама бармани от Phi Cocktail Bar, една каравана и много буркани.
+            Ето кои сме.
           </p>
         </div>
 
@@ -177,7 +177,7 @@ export default function Home() {
           {/* OWNER LEFT */}
           <article className="owner owner-left">
 
-            <span className="owner-role">CO-FOUNDER</span>
+            <span className="owner-role">СЪОСНОВАТЕЛ</span>
 
             <h2>Атанас Михайлов</h2>
 
@@ -212,7 +212,7 @@ export default function Home() {
             </div>
 
             <div className="photo-tag">
-              <span>EST.</span>
+              <span>ОТ</span>
               <strong>2026</strong>
             </div>
           </div>
@@ -220,7 +220,7 @@ export default function Home() {
           {/* OWNER RIGHT */}
           <article className="owner owner-right">
 
-            <span className="owner-role">CO-FOUNDER</span>
+            <span className="owner-role">СЪОСНОВАТЕЛ</span>
 
             <h2>Стефан Тодоров</h2>
 
@@ -245,7 +245,7 @@ export default function Home() {
         </div>
 
         <a href="#story" className="scroll-indicator">
-          <span>OUR STORY</span>
+          <span>КАК ЗАПОЧНА</span>
           <div className="scroll-line" />
         </a>
       </section>
@@ -253,31 +253,32 @@ export default function Home() {
       {/* STORY */}
       <section className="story-section" id="story">
         <div className="story-label">
-          <p>OUR STORY</p>
+          <p>КАК ЗАПОЧНА</p>
         </div>
 
         <div className="story-content">
-          <p className="story-kicker">FROM AN IDEA TO A CARAVAN</p>
-
-          <h2>
-            Всичко започва
-            <br />с една <span>идея.</span>
+                    <h2>
+            Години зад чужди барове.
+            <br />
+            После една каравана.
           </h2>
 
           <div className="story-text">
             <p>
-              Balkan Sip започва като желание да създадем нещо различно — място,
-              което носи усещането за лято, свобода и споделени моменти.
+              Години наред правехме коктейлите на други хора. В един момент ни
+              се прииска да правим нашите: с печена чушка, саламура и пелин, с
+              кордиали, които варим сами, и в буркани вместо в кристални чаши.
             </p>
 
             <p>
-              От първите скици до превръщането на караваната в истински мобилен
-              бар, всяка част от проекта носи собствена история.
+              Затова направихме бар, който може да отиде навсякъде: каравана,
+              портативен бар и раница с кег. Вкусовете са тези, с които сме
+              израснали. Начинът, по който ги смесваме, е наш.
             </p>
           </div>
 
           <div className="story-coming">
-            <span>Историята продължава...</span>
+            <Link href="/v-kakvo-vyarvame">В какво вярваме →</Link>
           </div>
         </div>
       </section>
@@ -289,19 +290,17 @@ export default function Home() {
       <section className="partners-section" id="partners">
         <div className="partners-shell">
           <div className="partners-label">
-            <p>PARTNERS</p>
+            <p>ПАРТНЬОРИ</p>
           </div>
 
           <div className="partners-content">
-            <p className="partners-kicker">BRANDS WE TRUST</p>
-
-            <h2>
-              Нашите <span>партньори.</span>
+                        <h2>
+              С кого работим.
             </h2>
 
             <p className="partners-intro">
-              Работим с утвърдени брандове, които споделят нашето отношение към
-              качеството, вкуса и доброто изживяване.
+              Марките, с които работим на бара. От българска дестилерия до
+              имена, които познаваш от всеки добър бар.
             </p>
 
             <div className="partners-grid">
@@ -323,18 +322,17 @@ export default function Home() {
       <section className="contact-section" id="contact">
         <div className="contact-shell">
           <div className="contact-label">
-            <p>CONTACT</p>
+            <p>КОНТАКТ</p>
           </div>
 
           <div className="contact-heading">
             <h2>
-              Хайде да си <span>поговорим.</span>
+              Хайде да си поговорим.
             </h2>
 
             <p className="contact-intro">
-              Планираш събитие, имаш идея за партньорство или просто искаш
-              Balkan Sip да бъде част от следващия ти повод? Разкажи ни малко
-              повече и ще се свържем с теб.
+              Напиши ни какъв е поводът, кога е и за колко души. Четем всичко
+              сами и отговаряме лично, Наско или Стефан.
             </p>
           </div>
 

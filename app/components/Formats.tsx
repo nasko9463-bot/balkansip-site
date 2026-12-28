@@ -1,6 +1,6 @@
 "use client";
 
-import { type CSSProperties, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type Lang = "bg" | "en";
 
@@ -40,15 +40,15 @@ const caravanPhotos = [
 
 const copy = {
   bg: {
-    label: "FORMATS",
-    kicker: "THREE WAYS TO BRING THE BAR",
+    label: "ФОРМАТИ",
+    kicker: "",
     titleStart: "Барът идва",
     titleAccent: "при вас.",
     intro:
       "Три формата за три вида събития. Избирате според мястото и броя гости, а ние носим всичко останало: коктейли, лед, чаши и екип.",
     cta: "Запитване за този формат",
     comingSoon: "Скоро",
-    comingSoonNote: "Снимките са на път",
+    comingSoonNote: "Снимаме първите събития",
     galleryLabel: "Снимки на караваната",
     showPhoto: "Покажи снимка",
     formats: [
@@ -199,72 +199,6 @@ function FormatBody({ format, cta }: { format: FormatCopy; cta: string }) {
   );
 }
 
-type Shape = {
-  kind: "cube" | "ring" | "orb";
-  size: number;
-  top: string;
-  duration: number;
-  delay: number;
-  spin: number;
-  reverse?: boolean;
-  gold?: boolean;
-  desktopOnly?: boolean;
-};
-
-// Ледени кубчета, обръчи и мехурчета, които бавно прелитат зад картите.
-const shapes: Shape[] = [
-  { kind: "cube", size: 120, top: "6%", duration: 95, delay: -20, spin: 38, gold: true },
-  { kind: "cube", size: 64, top: "30%", duration: 70, delay: -48, spin: 26, reverse: true },
-  { kind: "ring", size: 150, top: "44%", duration: 110, delay: -75, spin: 30, gold: true, desktopOnly: true },
-  { kind: "orb", size: 46, top: "18%", duration: 80, delay: -8, spin: 0, reverse: true },
-  { kind: "cube", size: 90, top: "62%", duration: 105, delay: -60, spin: 44, desktopOnly: true },
-  { kind: "orb", size: 28, top: "74%", duration: 65, delay: -30, spin: 0, gold: true },
-  { kind: "ring", size: 84, top: "84%", duration: 88, delay: -12, spin: 22, reverse: true },
-  { kind: "cube", size: 52, top: "90%", duration: 76, delay: -55, spin: 30, gold: true, desktopOnly: true },
-];
-
-function FloatingShapes() {
-  return (
-    <div className="formats-shapes" aria-hidden="true">
-      {shapes.map((shape, index) => (
-        <div
-          key={index}
-          className={[
-            "formats-shape",
-            shape.reverse ? "formats-shape-reverse" : "",
-            shape.gold ? "formats-shape-gold" : "",
-            shape.desktopOnly ? "formats-shape-desktop" : "",
-          ]
-            .filter(Boolean)
-            .join(" ")}
-          style={
-            {
-              "--size": `${shape.size}px`,
-              "--spin": `${shape.spin}s`,
-              top: shape.top,
-              animationDuration: `${shape.duration}s`,
-              animationDelay: `${shape.delay}s`,
-            } as CSSProperties
-          }
-        >
-          {shape.kind === "cube" && (
-            <div className="formats-cube">
-              <span />
-              <span />
-              <span />
-              <span />
-              <span />
-              <span />
-            </div>
-          )}
-          {shape.kind === "ring" && <div className="formats-ring" />}
-          {shape.kind === "orb" && <div className="formats-orb" />}
-        </div>
-      ))}
-    </div>
-  );
-}
-
 export default function Formats({ lang }: { lang: Lang }) {
   const [activePhoto, setActivePhoto] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
@@ -302,7 +236,6 @@ export default function Formats({ lang }: { lang: Lang }) {
 
   return (
     <section className="formats-section" id="formats" ref={sectionRef}>
-      <FloatingShapes />
 
       <div className="formats-shell">
         <div className="formats-label">
@@ -310,10 +243,10 @@ export default function Formats({ lang }: { lang: Lang }) {
         </div>
 
         <div className="formats-content">
-          <p className="formats-kicker">{t.kicker}</p>
+          {t.kicker && <p className="formats-kicker">{t.kicker}</p>}
 
           <h2>
-            {t.titleStart} <span>{t.titleAccent}</span>
+            {t.titleStart} {lang === "en" ? <span>{t.titleAccent}</span> : t.titleAccent}
           </h2>
 
           <p className="formats-intro">{t.intro}</p>
