@@ -6,7 +6,7 @@ import { useNavMenu } from "./useNavMenu";
 // Горна лента и футър за страниците с новини. Използват същите стилове
 // като началната страница, но връзките водят обратно към нея.
 
-export function NewsHeader() {
+export function NewsHeader({ current = "news" }: { current?: "news" | "beliefs" }) {
   const { isNavOpen, setIsNavOpen, headerRef } = useNavMenu();
   const close = () => setIsNavOpen(false);
 
@@ -30,7 +30,11 @@ export function NewsHeader() {
         <Link href="/#menu" onClick={close}>
           Меню
         </Link>
-        <Link href="/news" onClick={close} aria-current="page">
+        <Link
+          href="/news"
+          onClick={close}
+          aria-current={current === "news" ? "page" : undefined}
+        >
           Новини
         </Link>
         <Link href="/#contact" className="nav-contact" onClick={close}>
@@ -69,6 +73,7 @@ export function NewsFooter() {
           <Link href="/#formats">Формати</Link>
           <Link href="/#menu">Меню</Link>
           <Link href="/news">Новини</Link>
+          <Link href="/v-kakvo-vyarvame">В какво вярваме</Link>
           <Link href="/#contact">Свържи се с нас</Link>
         </nav>
       </div>

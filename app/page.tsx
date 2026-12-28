@@ -466,6 +466,7 @@ export default function Home() {
             <a href="#formats">Формати</a>
             <a href="#menu">Меню</a>
             <Link href="/news">Новини</Link>
+            <Link href="/v-kakvo-vyarvame">В какво вярваме</Link>
             <a href="#partners">Партньори</a>
             <a href="#contact">Свържи се с нас</a>
           </nav>
