@@ -20,6 +20,11 @@ const partners = [
   { name: "Pampelle Aperitif", image: "/partners/pampelle.png" },
 ];
 
+// Видео за началото: сложете файла в public/ (например /hero.mp4) и
+// впишете пътя тук. Докато е празно, се показва снимката на караваната.
+const HERO_VIDEO = "";
+const HERO_POSTER = "/formats/caravan-night-market.jpg";
+
 export default function Home() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccessOpen, setIsSuccessOpen] = useState(false);
@@ -40,9 +45,14 @@ export default function Home() {
     const payload = {
       fullName: String(formData.get("fullName") || "").trim(),
       email: String(formData.get("email") || "").trim(),
+      phone: String(formData.get("phone") || "").trim(),
       company: String(formData.get("company") || "").trim(),
-      reason: String(formData.get("reason") || "").trim(),
-      social: String(formData.get("social") || "").trim(),
+      eventType: String(formData.get("eventType") || "").trim(),
+      eventDate: String(formData.get("eventDate") || "").trim(),
+      location: String(formData.get("location") || "").trim(),
+      guests: String(formData.get("guests") || "").trim(),
+      duration: String(formData.get("duration") || "").trim(),
+      format: String(formData.get("format") || "").trim(),
       message: String(formData.get("message") || "").trim(),
       website: String(formData.get("website") || "").trim(),
       lang: "bg",
@@ -153,6 +163,84 @@ export default function Home() {
         </div>
       </header>
 
+      {/* HERO */}
+      <section className="landing" aria-label="Balkan Sip">
+        <div className="landing-media" aria-hidden="true">
+          {HERO_VIDEO ? (
+            <video
+              className="landing-video"
+              src={HERO_VIDEO}
+              poster={HERO_POSTER}
+              autoPlay
+              muted
+              loop
+              playsInline
+            />
+          ) : (
+            <img className="landing-video" src={HERO_POSTER} alt="" />
+          )}
+        </div>
+
+        <div className="landing-inner">
+          <p className="landing-kicker">МОБИЛЕН БАР С БАЛКАНСКИ ДУХ</p>
+
+          <h1>Вкусът, с който си израснал.</h1>
+
+          <p className="landing-text">
+            Караваната пристига, капакът се отваря и започваме: коктейли с
+            печена чушка, самардала и пелин, домашни кордиали (сладко-кисели
+            сиропи) и буркани вместо чаши. За сватби, фирмени партита и
+            фестивали.
+          </p>
+
+          <div className="landing-actions">
+            <a href="#contact" className="landing-primary">
+              Направи запитване
+            </a>
+            <a href="#menu" className="landing-secondary">
+              Виж менюто
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <Formats lang="bg" />
+
+      <Cocktails lang="bg" />
+
+      {/* STORY */}
+      <section className="story-section" id="story">
+        <div className="story-label">
+          <p>КАК ЗАПОЧНА</p>
+        </div>
+
+        <div className="story-content">
+                    <h2>
+            Години зад чужди барове.
+            <br />
+            После една каравана.
+          </h2>
+
+          <div className="story-text">
+            <p>
+              Години наред правехме коктейлите на други хора. В един момент ни
+              се прииска да правим нашите: с печена чушка, саламура и пелин, с
+              кордиали, които варим сами, и в буркани вместо в кристални чаши.
+            </p>
+
+            <p>
+              Затова направихме бар, който може да отиде навсякъде: каравана,
+              портативен бар и раница с кег. Вкусовете са тези, с които сме
+              израснали. Начинът, по който ги смесваме, е наш.
+            </p>
+          </div>
+
+          <div className="story-coming">
+            <Link href="/v-kakvo-vyarvame">В какво вярваме →</Link>
+          </div>
+        </div>
+      </section>
+
       {/* ABOUT */}
       <section className="hero" id="about">
         <div className="hero-glow hero-glow-left" />
@@ -244,48 +332,7 @@ export default function Home() {
           </article>
         </div>
 
-        <a href="#story" className="scroll-indicator">
-          <span>КАК ЗАПОЧНА</span>
-          <div className="scroll-line" />
-        </a>
       </section>
-
-      {/* STORY */}
-      <section className="story-section" id="story">
-        <div className="story-label">
-          <p>КАК ЗАПОЧНА</p>
-        </div>
-
-        <div className="story-content">
-                    <h2>
-            Години зад чужди барове.
-            <br />
-            После една каравана.
-          </h2>
-
-          <div className="story-text">
-            <p>
-              Години наред правехме коктейлите на други хора. В един момент ни
-              се прииска да правим нашите: с печена чушка, саламура и пелин, с
-              кордиали, които варим сами, и в буркани вместо в кристални чаши.
-            </p>
-
-            <p>
-              Затова направихме бар, който може да отиде навсякъде: каравана,
-              портативен бар и раница с кег. Вкусовете са тези, с които сме
-              израснали. Начинът, по който ги смесваме, е наш.
-            </p>
-          </div>
-
-          <div className="story-coming">
-            <Link href="/v-kakvo-vyarvame">В какво вярваме →</Link>
-          </div>
-        </div>
-      </section>
-
-      <Formats lang="bg" />
-
-      <Cocktails lang="bg" />
 
       <section className="partners-section" id="partners">
         <div className="partners-shell">
@@ -322,30 +369,114 @@ export default function Home() {
       <section className="contact-section" id="contact">
         <div className="contact-shell">
           <div className="contact-label">
-            <p>КОНТАКТ</p>
+            <p>ЗАПИТВАНЕ</p>
           </div>
 
           <div className="contact-heading">
-            <h2>
-              Хайде да си поговорим.
-            </h2>
+            <h2>Разкажи ни за събитието.</h2>
 
             <p className="contact-intro">
-              Напиши ни какъв е поводът, кога е и за колко души. Четем всичко
+              Попълни какво знаеш, дори да не е всичко. Колкото повече ни
+              кажеш, толкова по-точна ще е офертата. Четем всяко запитване
               сами и отговаряме лично, Наско или Стефан.
             </p>
           </div>
 
           <form className="contact-form" onSubmit={handleContactSubmit}>
+            <p className="contact-step">1. За събитието</p>
+
             <div className="contact-form-grid">
               <div className="contact-field">
-                <label htmlFor="fullName">Име и фамилия *</label>
+                <label htmlFor="eventType">Какво празнувате? *</label>
+                <select id="eventType" name="eventType" required defaultValue="">
+                  <option value="" disabled>
+                    Избери
+                  </option>
+                  <option>Сватба</option>
+                  <option>Фирмено събитие</option>
+                  <option>Рожден ден или частно парти</option>
+                  <option>Фестивал или публично събитие</option>
+                  <option>Друго</option>
+                </select>
+              </div>
+
+              <div className="contact-field">
+                <label htmlFor="eventDate">Дата *</label>
+                <input type="date" id="eventDate" name="eventDate" required />
+              </div>
+
+              <div className="contact-field">
+                <label htmlFor="location">Град и място *</label>
+                <input
+                  type="text"
+                  id="location"
+                  name="location"
+                  maxLength={200}
+                  placeholder="Например София, ресторант или двор"
+                  required
+                />
+              </div>
+
+              <div className="contact-field">
+                <label htmlFor="guests">Брой гости *</label>
+                <input
+                  type="number"
+                  id="guests"
+                  name="guests"
+                  min={1}
+                  max={5000}
+                  inputMode="numeric"
+                  placeholder="Приблизително"
+                  required
+                />
+              </div>
+
+              <div className="contact-field">
+                <label htmlFor="duration">Колко часа да е барът?</label>
+                <select id="duration" name="duration" defaultValue="">
+                  <option value="">Още не знам</option>
+                  <option>До 3 часа</option>
+                  <option>3 до 5 часа</option>
+                  <option>Над 5 часа</option>
+                </select>
+              </div>
+
+              <div className="contact-field">
+                <label htmlFor="format">Кой формат те интересува?</label>
+                <select id="format" name="format" defaultValue="">
+                  <option value="">Помогнете ми да избера</option>
+                  <option>Каравана бар</option>
+                  <option>Портативен бар</option>
+                  <option>Раница с кег</option>
+                </select>
+              </div>
+            </div>
+
+            <p className="contact-step">2. Как да се свържем с теб</p>
+
+            <div className="contact-form-grid">
+              <div className="contact-field">
+                <label htmlFor="fullName">Име *</label>
                 <input
                   type="text"
                   id="fullName"
                   name="fullName"
                   maxLength={120}
+                  autoComplete="name"
                   placeholder="Твоето име"
+                  required
+                />
+              </div>
+
+              <div className="contact-field">
+                <label htmlFor="phone">Телефон *</label>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  maxLength={40}
+                  autoComplete="tel"
+                  placeholder="08..."
                   required
                 />
               </div>
@@ -357,6 +488,7 @@ export default function Home() {
                   id="email"
                   name="email"
                   maxLength={200}
+                  autoComplete="email"
                   placeholder="example@email.com"
                   required
                 />
@@ -373,49 +505,27 @@ export default function Home() {
                   placeholder="Ако пишеш от името на фирма"
                 />
               </div>
-
-              <div className="contact-field">
-                <label htmlFor="reason">Повод за контакт *</label>
-                <input
-                  type="text"
-                  id="reason"
-                  name="reason"
-                  maxLength={200}
-                  placeholder="Събитие, партньорство, запитване..."
-                  required
-                />
-              </div>
-
-              <div className="contact-field contact-field-wide">
-                <label htmlFor="social">Социална мрежа</label>
-                <input
-                  type="text"
-                  id="social"
-                  name="social"
-                  maxLength={200}
-                  placeholder="Instagram, Facebook..."
-                />
-              </div>
             </div>
 
             <div className="contact-honeypot" aria-hidden="true">
-
               <label htmlFor="website">Website</label>
-
-              <input type="text" id="website" name="website" tabIndex={-1} autoComplete="off" />
-
+              <input
+                type="text"
+                id="website"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+              />
             </div>
 
-
             <div className="contact-field contact-message-field">
-              <label htmlFor="message">Съобщение *</label>
+              <label htmlFor="message">Нещо друго, което да знаем?</label>
               <textarea
                 id="message"
                 name="message"
-                  maxLength={5000}
-                placeholder="Разкажи ни какво си намислил..."
-                rows={7}
-                required
+                maxLength={5000}
+                placeholder="Любим коктейл, безалкохолно меню, тема на събитието..."
+                rows={5}
               />
             </div>
 
@@ -446,7 +556,7 @@ export default function Home() {
                   </>
                 ) : (
                   <>
-                    Изпрати
+                    Искам оферта
                     <span aria-hidden="true">↗</span>
                   </>
                 )}
@@ -455,34 +565,6 @@ export default function Home() {
           </form>
         </div>
       </section>
-
-      <footer className="site-footer">
-        <div className="footer-top">
-          <a href="#about" className="footer-logo" aria-label="Balkan Sip">
-            <img src="/balkan-sip-logo.png" alt="Balkan Sip" />
-          </a>
-
-          <nav className="footer-nav" aria-label="Навигация във футъра">
-            <a href="#about">За нас</a>
-            <a href="#formats">Формати</a>
-            <a href="#menu">Меню</a>
-            <Link href="/news">Новини</Link>
-            <Link href="/v-kakvo-vyarvame">В какво вярваме</Link>
-            <a href="#partners">Партньори</a>
-            <a href="#contact">Свържи се с нас</a>
-          </nav>
-        </div>
-
-        <div className="footer-divider" />
-
-        <div className="footer-bottom">
-          <p>© 2026 Balkan Sip. Всички права запазени.</p>
-
-          <a href="/privacy" className="footer-privacy">
-            Политика за поверителност
-          </a>
-        </div>
-      </footer>
 
       {isSuccessOpen && (
         <div

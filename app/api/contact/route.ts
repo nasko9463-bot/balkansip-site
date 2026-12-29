@@ -18,6 +18,13 @@ const LIMITS = {
   reason: 200,
   social: 200,
   message: 5000,
+  phone: 40,
+  eventType: 80,
+  eventDate: 20,
+  location: 200,
+  guests: 10,
+  duration: 40,
+  format: 40,
 };
 
 type Lang = "bg" | "en";
@@ -83,8 +90,23 @@ export async function POST(request: Request) {
   const reason = clean(body.reason);
   const social = clean(body.social);
   const message = clean(body.message);
+  const phone = clean(body.phone);
+  const eventType = clean(body.eventType);
+  const eventDate = clean(body.eventDate);
+  const location = clean(body.location);
+  const guests = clean(body.guests);
+  const duration = clean(body.duration);
+  const format = clean(body.format);
 
-  if (!fullName || !email || !reason || !message) {
+  // Българската страница праща запитване за събитие (вид, дата, място, гости,
+  // телефон). Английската още праща старата форма (повод и съобщение).
+  const isEventForm = Boolean(eventType);
+
+  if (isEventForm) {
+    if (!fullName || !email || !phone || !eventDate || !location || !guests) {
+      return fail(t.missing, 400);
+    }
+  } else if (!fullName || !email || !reason || !message) {
     return fail(t.missing, 400);
   }
 
@@ -98,7 +120,14 @@ export async function POST(request: Request) {
     company.length > LIMITS.company ||
     reason.length > LIMITS.reason ||
     social.length > LIMITS.social ||
-    message.length > LIMITS.message
+    message.length > LIMITS.message ||
+    phone.length > LIMITS.phone ||
+    eventType.length > LIMITS.eventType ||
+    eventDate.length > LIMITS.eventDate ||
+    location.length > LIMITS.location ||
+    guests.length > LIMITS.guests ||
+    duration.length > LIMITS.duration ||
+    format.length > LIMITS.format
   ) {
     return fail(t.tooLong, 400);
   }
@@ -122,12 +151,22 @@ export async function POST(request: Request) {
   const to = process.env.CONTACT_EMAIL?.trim() || DEFAULT_TO;
   const from = process.env.CONTACT_FROM?.trim() || DEFAULT_FROM;
 
+  const optional = (label: string, value: string): [string, string][] =>
+    value ? [[label, value]] : [];
+
   const rows: [string, string][] = [
     ["Име", fullName],
     ["Имейл", email],
-    ...(company ? ([["Фирма", company]] as [string, string][]) : []),
-    ["Повод за контакт", reason],
-    ...(social ? ([["Социална мрежа", social]] as [string, string][]) : []),
+    ...optional("Телефон", phone),
+    ...optional("Фирма", company),
+    ...optional("Повод за контакт", reason),
+    ...optional("Вид събитие", eventType),
+    ...optional("Дата", eventDate),
+    ...optional("Град и място", location),
+    ...optional("Брой гости", guests),
+    ...optional("Продължителност", duration),
+    ...optional("Формат", format),
+    ...optional("Социална мрежа", social),
     ["Тип клиент", company ? "Фирма (B2B)" : "Частно лице (B2C)"],
     ["Език на сайта", lang === "en" ? "английски" : "български"],
   ];
@@ -141,7 +180,7 @@ export async function POST(request: Request) {
             `<p><strong>${label}:</strong><br />${escapeHtml(value)}</p>`,
         )
         .join("\n")}
-      <p><strong>Съобщение:</strong><br />${escapeHtml(message).replace(/\n/g, "<br />")}</p>
+      ${message ? `<p><strong>Съобщение:</strong><br />${escapeHtml(message).replace(/\n/g, "<br />")}</p>` : ""}
       <hr style="margin: 32px 0; border: none; border-top: 1px solid #ddd;" />
       <p style="font-size: 13px; color: #777;">
         Изпратено чрез формата за контакт на balkansip.bg. Натиснете „Отговор“, за да пишете направо на клиента.
@@ -164,7 +203,7 @@ export async function POST(request: Request) {
       from,
       to: [to],
       replyTo: email,
-      subject: `Ново запитване от ${fullName}${company ? `, ${company}` : ""}`.replace(
+      subject: `Ново запитване от ${fullName}${company ? `, ${company}` : ""}${eventType ? ` (${eventType}${eventDate ? `, ${eventDate}` : ""})` : ""}`.replace(
         /[\r\n]+/g,
         " ",
       ),

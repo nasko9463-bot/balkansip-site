@@ -240,13 +240,13 @@ html {
 
 .hero {
   position: relative;
-  min-height: 100vh;
+  min-height: auto;
 
   display: flex;
   flex-direction: column;
   justify-content: center;
 
-  padding: 145px clamp(24px, 6vw, 110px) 70px;
+  padding: 110px clamp(24px, 6vw, 110px) 90px;
 
   overflow: hidden;
 }
@@ -6989,4 +6989,162 @@ a:hover .news-cover-ring {
 
 .story-coming a:hover {
   text-decoration: underline;
+}
+
+/* ===== НАЧАЛО: голяма снимка или видео ===== */
+
+.landing {
+  position: relative;
+
+  display: flex;
+  align-items: flex-end;
+
+  min-height: 100svh;
+  padding: calc(var(--navbar-height) + 48px) clamp(22px, 6vw, 80px) clamp(56px, 9vh, 110px);
+
+  overflow: hidden;
+
+  background: var(--blue);
+  color: var(--white);
+}
+
+.landing-media {
+  position: absolute;
+  inset: 0;
+}
+
+.landing-video {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+.landing-media::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(90deg, rgba(10, 24, 54, 0.82) 0%, rgba(10, 24, 54, 0.55) 55%, rgba(10, 24, 54, 0.2) 100%),
+    linear-gradient(180deg, rgba(10, 24, 54, 0.2) 0%, rgba(10, 24, 54, 0.9) 100%);
+}
+
+.landing-inner {
+  position: relative;
+
+  width: min(820px, 100%);
+}
+
+.landing-kicker {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+
+  color: var(--yellow);
+}
+
+.landing h1 {
+  margin-top: 16px;
+
+  font-family: "Montserrat", sans-serif;
+  font-size: clamp(44px, 8vw, 104px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+}
+
+.landing-text {
+  width: min(620px, 100%);
+  margin-top: 22px;
+
+  font-size: clamp(17px, 1.9vw, 21px);
+  line-height: 1.6;
+
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.landing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+
+  margin-top: 32px;
+}
+
+.landing-primary,
+.landing-secondary {
+  padding: 16px 28px;
+
+  border-radius: 999px;
+
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+}
+
+.landing-primary {
+  background: var(--yellow);
+  color: var(--blue);
+}
+
+.landing-secondary {
+  border: 1px solid rgba(255, 255, 255, 0.5);
+
+  color: var(--white);
+}
+
+.landing-secondary:hover {
+  border-color: var(--yellow);
+  color: var(--yellow);
+}
+
+/* ===== ЗАПИТВАНЕ ЗА СЪБИТИЕ ===== */
+
+.contact-step {
+  margin: 8px 0 18px;
+
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+
+  color: var(--yellow);
+}
+
+.contact-form-grid + .contact-step {
+  margin-top: 36px;
+}
+
+.contact-field select {
+  width: 100%;
+  height: 62px;
+  padding: 0 44px 0 18px;
+
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+
+  outline: none;
+
+  appearance: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23ebaf41' stroke-width='2'/%3E%3C/svg%3E")
+      no-repeat right 18px center,
+    rgba(255, 255, 255, 0.055);
+  color: var(--white);
+
+  font: inherit;
+}
+
+.contact-field select option {
+  color: #142f64;
+}
+
+.contact-field select:focus {
+  border-color: rgba(235, 175, 65, 0.72);
+  box-shadow: 0 0 0 3px rgba(235, 175, 65, 0.08);
+}
+
+.contact-field input[type="date"] {
+  color-scheme: dark;
 }
